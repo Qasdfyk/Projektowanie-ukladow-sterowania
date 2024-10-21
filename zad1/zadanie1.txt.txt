@@ -1,0 +1,11 @@
+33.6 stopni - punkt pracy dla wentylator1=50, G1=26
+
+ZADANIE 2
+
+pierwszy skok - g1=od 26 do 36
+drugi skok - g1= od 26 do 50
+trzeci skok - g1= od 26 do 70
+
+WYNIKI W PLIKACH TXT	
+
+zadanie 3
