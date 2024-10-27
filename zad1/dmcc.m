@@ -1,4 +1,4 @@
-function MinimalWorkingExample()
+function dmcc()
     addpath('D:\SerialCommunication'); % add a path to the functions
     initSerialControl COM7 % initialise com port
     fileID = fopen("dmc.txt", 'w');
@@ -6,6 +6,8 @@ function MinimalWorkingExample()
     N=20;
     Nu=3;
     lambda = 350;
+
+    deltaupk = zeros(1, D-1);
     
     M = zeros(N, Nu);
 
@@ -47,8 +49,17 @@ function MinimalWorkingExample()
         %% processing of the measurements and new control values calculation
         y = measurements1;
         ek = yzad - y;
-        uk =
-           
+
+        deltauk = Ke * e(k) - Ku * deltaupk';
+        
+        for n=D-1:-1:2
+            deltaupk(n) = deltaupk(n-1);
+        end
+
+        deltaupk(1) = deltauk;
+
+        uk = ukm1 + deltauk;
+
         uk = max(min(uk, 100), 0);
 
         %% sending new values of control signals
@@ -62,8 +73,6 @@ function MinimalWorkingExample()
          fprintf(fileID, text_u+" "+text_y+" "+text_e+"\n");
 
          ukm1 = uk;
-         ekm2 = ekm1;
-         ekm1 = ek;
          
          disp(text_u+" "+text_y+" "+text_e)
         %% synchronising with the control process
