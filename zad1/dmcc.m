@@ -1,11 +1,14 @@
-function dmcc()
+function dmcc(response)
+    s=response;
     addpath('D:\SerialCommunication'); % add a path to the functions
     initSerialControl COM7 % initialise com port
-    fileID = fopen("dmc.txt", 'w');
-    D=100;
-    N=20;
-    Nu=3;
-    lambda = 350;
+    fileID = fopen("dmc2.txt", 'w');
+    D=length(s);
+    N=50;
+    Nu=10;
+    lambda = 1;
+    yzad = 45;
+    ukm1 = 0;
 
     deltaupk = zeros(1, D-1);
     
@@ -37,8 +40,12 @@ function dmcc()
     K = (M' * M + lambda * I)\M';
     Ku = K(1, :) * MP;
     Ke = sum(K(1, :));
-
+    i=0;
     while(1)
+        if i==400
+            yzad=50
+        end    
+        i=i+1;
        % DMC
 
 
@@ -50,7 +57,7 @@ function dmcc()
         y = measurements1;
         ek = yzad - y;
 
-        deltauk = Ke * e(k) - Ku * deltaupk';
+        deltauk = Ke * ek - Ku * deltaupk';
         
         for n=D-1:-1:2
             deltaupk(n) = deltaupk(n-1);
@@ -64,7 +71,7 @@ function dmcc()
 
         %% sending new values of control signals
         sendControls([ 1,5], ... send for these elements
-                     [50, 26]);  % new corresponding control values
+                     [50, uk]);  % new corresponding control values
     %         sendControlsToG1AndDisturbance(28,0)
 
          text_y = num2str(measurements1);

@@ -9,3 +9,28 @@ trzeci skok - g1= od 26 do 70
 WYNIKI W PLIKACH TXT	
 
 zadanie 3
+\
+
+NASTAWY PIDA
+pid3skok
+10,10,10
+pid2skok:
+7,10,0
+pid1skok:
+K=20 ,15 ,0
+pidskok:
+35, 10, 1
+
+
+NASTAWY DMC
+dmc?.
+D=length(s);
+N=40;
+Nu=4;
+lambda = 2;
+
+dmc2
+D=length(s);
+N=50;
+Nu=10;
+lambda = 1;
