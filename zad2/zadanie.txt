@@ -1,0 +1,6 @@
+skok1
+z 0 do 10
+skok2
+z 0 do 20
+skok3
+z 0 do 30

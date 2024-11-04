@@ -1,9 +1,9 @@
 function dmc_lab2(response_u, response_z)
     s=response_u;
     s_z = response_z;
-%     addpath('D:\SerialCommunication'); % add a path to the functions
-%     initSerialControl COM7 % initialise com port
-%     fileID = fopen("dmc2.txt", 'w');
+    addpath('D:\SerialCommunication'); % add a path to the functions
+    initSerialControl COM7 % initialise com port
+    fileID = fopen("dmc3.txt", 'w');
     Dz=length(s_z);
     D=length(s);
     N=50;
@@ -64,8 +64,14 @@ function dmc_lab2(response_u, response_z)
     while(1)
         if i==400
             yzad=50
+        end
+        
+        if i==200
             Z=30;
-        end    
+        elseif i==600
+            Z=15;
+        end
+        
         i=i+1;
        % DMC
 
@@ -76,6 +82,7 @@ function dmc_lab2(response_u, response_z)
         measurements5 = readMeasurements(5);
         %% processing of the measurements and new control values calculation
         y = measurements1;
+        
         ek = yzad - y;
 
         zk = Z;
@@ -86,7 +93,7 @@ function dmc_lab2(response_u, response_z)
 
         deltazk(1) = zk - zkm1;
 
-        deltauk = Ke * ek - Ku * deltaupk' - Kz * deltazk';
+        deltauk = Ke * ek - Ku * deltaupk'; % - Kz * deltazk'
         
         for n=D-1:-1:2
             deltaupk(n) = deltaupk(n-1);
@@ -100,17 +107,20 @@ function dmc_lab2(response_u, response_z)
 
         %% sending new values of control signals
         sendControls([1], [50]); % W1
-        sendControlsToG1AndDisturbance(26,0) % G1 (uk), Z
+        sendControlsToG1AndDisturbance(uk, Z) % G1 (uk), Z
 
          text_y = num2str(measurements1);
          text_u = num2str(uk);
          text_e = num2str(ek);
-         fprintf(fileID, text_u+" "+text_y+" "+text_e+"\n");
+         text_yzad = num2str(yzad);
+         text_z = num2str(Z);
+         text_i = num2str(i);
+         fprintf(fileID, text_u+" "+text_y+" "+text_e+" "+text_yzad+" "+text_z+"\n");
 
          ukm1 = uk;
          zkm1 = zk;
          
-         disp(text_u+" "+text_y+" "+text_e)
+         disp(text_u+" "+text_y+" "+text_e+" "+text_yzad+" "+text_z+" "+text_i)
         %% synchronising with the control process
         waitForNewIteration(); % wait for new batch of measurements to be ready
     end
