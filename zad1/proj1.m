@@ -14,6 +14,8 @@ end
 
 figure;
 stairs(y);
+xlabel('k'); ylabel('y');
+title("Punkt pracy");
 
 % zad 2
 
@@ -21,26 +23,42 @@ du = 0.05;
 u_max = 0.7;
 u_min = 0.3;
 
-y = zeros(1, kk);
-y(1:11) = Ypp;
-u = Upp * ones(1, kk) + du;
+y1 = zeros(1, kk);
+y1(1:11) = Ypp;
+u1 = Upp * ones(1, kk) + du;
+y2 = zeros(1, kk);
+y2(1:11) = Ypp;
+u2 = Upp * ones(1, kk) + 0.5*du;
+y3 = zeros(1, kk);
+y3(1:11) = Ypp;
+u3 = Upp * ones(1, kk) + 0.2*du;
 % do wybrania jak zrobić, albo tak jak jest, albo tak
 % u = Upp * ones(1, kk)
 % u(11:end) = u(11:end) + du;
 
 for k = 12:kk
-    y(k) = symulacja_obiektu1y_p1(u(k-10), u(k-11), y(k-1), y(k-2));
+    y1(k) = symulacja_obiektu1y_p1(u1(k-10), u1(k-11), y1(k-1), y1(k-2));
+    y2(k) = symulacja_obiektu1y_p1(u2(k-10), u2(k-11), y2(k-1), y2(k-2));
+    y3(k) = symulacja_obiektu1y_p1(u3(k-10), u3(k-11), y3(k-1), y3(k-2));
 end
 
-figure;
-stairs(y);
+% figure;
+% stairs(y1);
+% hold on
+% stairs(y2);
+% stairs(y3);
+% xlabel('k'); ylabel('y');
+% title("Odpowiedzi skokowe");
+% legend("du=0.05", "du=0.025", "du=0.001");
 
 % zad 3
 
-s = (y-Ypp)/du;
+s = (y1-Ypp)/du;
 
-figure;
-stairs(s);
+% figure;
+% stairs(s);
+% xlabel('k'); ylabel('s');
+% title("Przekształcona odpowiedź skokowa");
 
 u_values = linspace(u_min, u_max, 50);
 y_values = zeros(1, length(u_values));
@@ -58,20 +76,22 @@ for i = 1:length(u_values)
     y_values(i) = y(k);
 end
 
-figure;
-plot(u_values, y_values);
+% figure;
+% plot(u_values, y_values);
+% xlabel('u'); ylabel('y');
+% title("Charakterystyka statyczna");
 
-Ks = (y_values(end) - Ypp)/(u_values(end) - Upp)
+Ks = (y_values(end) - Ypp)/(u_values(end) - Upp);
 
 % zad 4
 
-% pid
+% pid %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Tp = 0.5;
 
-Kr = 0.015;
-Ti = 0.5;
-Td = 0;
+Kr = 1.07;
+Ti = 4.09;
+Td = 4.13;
 
 r0 = Kr * (1 + Tp / (2 * Ti) + Td / Tp);
 r1 = Kr * (-1 + Tp / (2 * Ti) - 2 * Td / Tp);
@@ -109,29 +129,33 @@ E_pid = sum(e.^2)
 
 figure;
 stairs(u);
+xlabel('k'); ylabel('u');
+title("Sygnał sterujący");
 
 figure;
 stairs(y); 
 hold on;
 stairs(yzad,':');
+xlabel('k'); ylabel('y,y_{zad}');
+title(['Sygnał wyjściowy, E=\bf{', num2str(E_pid), '}, Kr=\bf{', num2str(Kr),'},Ti=\bf{', num2str(Ti),'},Td=\bf{', num2str(Td),'}']);
 
-% dmc
+% dmc %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 wyu = zeros(1, kk);
 wyu = max(min(wyu, u_max), u_min);
-wyy = zeros(1, kk);
+wyy = Ypp * ones(1, kk);
 
 % s(1) = [];
 
 D=100;
-N=20;
-Nu=3;
+N=23;
+Nu=17;
 
-lambda = 350;
+lambda = 36;
 
-u = zeros(1, kk);
+u = Upp * ones(1, kk);
 u = max(min(u, u_max), u_min);
-y = zeros(1, kk);
+y = Ypp * ones(1, kk);
 e = zeros(1, kk);
 
 deltaupk = zeros(1, D-1);
@@ -203,8 +227,12 @@ E_dmc = sum(e.^2)
 
 figure;
 stairs(wyu);
+xlabel('k'); ylabel('u');
+title("Sygnał sterujący");
 
 figure;
-stairs(yzad);
-hold on;
 stairs(wyy);
+hold on;
+stairs(yzad);
+xlabel('k'); ylabel('y,y_{zad}');
+title(['Sygnał wyjściowy, E=\bf{', num2str(E_dmc), '}, D=\bf{', num2str(D),'},N=\bf{', num2str(N),'},Nu=\bf{', num2str(Nu),'},\lambda=\bf{', num2str(lambda),'}']);
