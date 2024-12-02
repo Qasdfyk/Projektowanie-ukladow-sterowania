@@ -49,12 +49,14 @@
 % plot(y, '-');
 % 
 % 
-% data = load('pid3skok.txt');
-% 
-% % Separate the columns
-% x = data(:, 1); % First column
-% y = data(:, 2); % Second column
-% 
+data = load('pid_lab3_rozmyty.txt');
+
+% Separate the columns
+x = data(:, 1); % First column
+y = data(:, 2); % Second column
+yzad = data(:,4); % Second column
+
+
 % % Create the first figure for the first column
 % figure;
 % plot(x, '-'); % Plot with markers and lines
@@ -62,8 +64,6 @@
 % xlabel('Index');
 % ylabel('Value');
 % grid on;
-% yzad(1:360) = 45;
-% yzad(361:length(x)) = 50;
 % % Create the second figure for the second column
 % figure;
 % plot(y, '-'); % Plot with markers and lines

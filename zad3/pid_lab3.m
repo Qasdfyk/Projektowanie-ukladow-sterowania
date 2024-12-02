@@ -1,7 +1,7 @@
 function pid_lab3()
     addpath('D:\SerialCommunication'); % Add a path to the functions
-    initSerialControl COM7 % Initialise com port
-    fileID = fopen("pid_lab3_rozmyty.txt", 'w');
+    initSerialControl COM4 % Initialise com port
+    fileID = fopen("pid_lab3_rozmyty1.txt", 'w');
     Tp = 1;
     
     Kr1 = 9;
@@ -84,6 +84,7 @@ function pid_lab3()
         elseif y <= 46
              w1 = 0.2;
              w2 = 0.7;
+             
              w3 = 0.1;
         elseif y <= 100 
             w1 = 0;
@@ -97,6 +98,9 @@ function pid_lab3()
         
         uk = w1 * uk1 + w2 * uk2 + w3 * uk3;
         
+        uk1 = max(min(uk1, 100), 0);
+        uk2 = max(min(uk2, 100), 0);
+        uk3 = max(min(uk3, 100), 0);
         uk = max(min(uk, 100), 0);
 
         %% Sending new values of control signals
