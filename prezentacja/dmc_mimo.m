@@ -14,8 +14,8 @@ psi_values = [5, 6, 7];
 kk = 500;
 y_zad = zeros(ny, kk);
 y_zad(1, 10:end) = 1;
-y_zad(2, 20:end) = 2;
-y_zad(3, 250:end) = 3;
+y_zad(2, 150:end) = 2;
+y_zad(3, 300:end) = 3;
 
 u = Upp * ones(nu, kk);
 y = Ypp * ones(ny, kk);
@@ -89,6 +89,7 @@ for k=5:kk
     u(:, k) = u(:, k-1) + deltauk;
 end
 
+
 figure;
 for m=1:ny
     subplot(ny, 1, m);
@@ -109,3 +110,5 @@ for p=1:nu
     xlabel('k');
     grid on;
 end
+
+error = mean((y(:) - y_zad(:)).^2)
