@@ -22,7 +22,7 @@ title("Punkt pracy");
 y1 = zeros(1, kk);
 u = ones(1, kk);
 
-for k = 12:kk
+for k = 7:kk
     y1(k) = symulacja_obiektu1y_p3(u(k-5),u(k-6), y1(k-1), y1(k-2));
 end
 
@@ -39,7 +39,7 @@ y2 = zeros(1, kk);
 u = ones(1, kk) - 0.25;
 
 
-for k = 12:kk
+for k = 7:kk
     y2(k) = symulacja_obiektu1y_p3(u(k-5),u(k-6), y2(k-1), y2(k-2));
 end
 
@@ -57,11 +57,11 @@ y3 = zeros(1, kk);
 u = ones(1, kk) - 0.5;
 
 
-for k = 12:kk
+for k = 7:kk
     y3(k) = symulacja_obiektu1y_p3(u(k-5),u(k-6), y3(k-1), y3(k-2));
 end
 
-s3 = y3/1;
+s3 = y3/0.5;
 
 figure;
 stairs(y3);
@@ -75,7 +75,7 @@ y4 = zeros(1, kk);
 u = ones(1, kk) - 0.75;
 
 
-for k = 12:kk
+for k = 7:kk
     y4(k) = symulacja_obiektu1y_p3(u(k-5),u(k-6), y4(k-1), y4(k-2));
 end
 s2 = y4/0.25;
@@ -91,10 +91,10 @@ y5 = zeros(1, kk);
 u = ones(1, kk) - 1.25;
 
 
-for k = 12:kk
+for k = 7:kk
     y5(k) = symulacja_obiektu1y_p3(u(k-5),u(k-6), y5(k-1), y5(k-2));
 end
-s1= y5/-0.25;
+s1= y5/0.25;
 
 figure;
 stairs(y5);
@@ -108,7 +108,7 @@ y6 = zeros(1, kk);
 u = ones(1, kk) - 1.5;
 
 
-for k = 12:kk
+for k = 7:kk
     y6(k) = symulacja_obiektu1y_p3(u(k-5),u(k-6), y6(k-1), y6(k-2));
 end
 
@@ -125,7 +125,7 @@ y7 = zeros(1, kk);
 u = ones(1, kk) - 1.75;
 
 
-for k = 12:kk
+for k = 7:kk
     y7(k) = symulacja_obiektu1y_p3(u(k-5),u(k-6), y7(k-1), y7(k-2));
 end
 
@@ -141,7 +141,7 @@ y8 = zeros(1, kk);
 u = ones(1, kk) - 2;
 
 
-for k = 12:kk
+for k = 7:kk
     y8(k) = symulacja_obiektu1y_p3(u(k-5),u(k-6), y8(k-1), y8(k-2));
 end
 

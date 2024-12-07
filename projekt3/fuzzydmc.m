@@ -1,4 +1,4 @@
-function E_dmc = fuzzydmc(s1, s2, s3, s4);
+function E_dmc = fuzzydmc(s1, s2, s3, s4)
 kk = 500;
 
 wyu = zeros(1, kk);
@@ -32,7 +32,7 @@ e = zeros(1, kk);
 deltaupk1 = zeros(1, D-1);
 deltaupk2 = zeros(1, D-1);
 deltaupk3 = zeros(1, D-1);
-deltaupk4 = zeros(1, D-1)
+deltaupk4 = zeros(1, D-1);
 
 M1 = zeros(N, Nu);
 M2 = zeros(N, Nu);
@@ -132,9 +132,6 @@ Ku4 = K4(1, :) * MP4;
 Ke4 = sum(K4(1, :));
 
 
-u_min = -1;
-u_max = 1;
-
 yzad(1:9) = 0;
 yzad(10:150) = 0.5;
 yzad(151:300) = 3;
@@ -163,15 +160,16 @@ for k=7:kk
     deltaupk3(1) = deltauk3;
     deltaupk4(1) = deltauk4;
 
-    u1(k) = u(k-1) + deltauk1;
-    u2(k) = u(k-1) + deltauk2;
-    u3(k) = u(k-1) + deltauk3;
-    u4(k) = u(k-1) + deltauk4;
+    u1(k) = u1(k-1) + deltauk1;
+    u2(k) = u2(k-1) + deltauk2;
+    u3(k) = u3(k-1) + deltauk3;
+    u4(k) = u4(k-1) + deltauk4;
 
     w1 = interp1(yfuzzy, low, y(k-1));
     w2 = interp1(yfuzzy, medium_low, y(k-1));
     w3 = interp1(yfuzzy, medium_high, y(k-1));
     w4 = interp1(yfuzzy, high, y(k-1));
+
     u(k) = w1* u1(k) + w2*u2(k) + w3*u3(k) + w4*u4(k);
 
     if u(k) >= 1
@@ -185,7 +183,7 @@ for k=7:kk
     wyy(k) = y(k);
 end
 
-E_dmc = sum(e.^2)
+E_dmc = sum(e.^2);
 
 figure;
 stairs(wyu);
