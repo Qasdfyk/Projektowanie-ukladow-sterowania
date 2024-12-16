@@ -1,0 +1,62 @@
+//Opoznienie po wlaczeniu sterownika - zezwolenie komunikacji modbus ze stanowiskiem
+OUT_T(TRUE,TC0,K20);
+
+SET(LDP(TRUE,TS0),Pozwolenie_pomiar_MODBUS);
+SET(LDP(TRUE,TS0),Pozwolenie_zapis_MODBUS);
+
+
+
+EI(TRUE); //przerwania zalaczone
+
+TIM_MAIN(PT:= T#5s);
+
+W_1 := 500;
+W_2 := 500;
+Yz_1 := 5000;
+Yz_2 := 4500;
+
+IF (T_1 > 25000) THEN
+	G_1 := 0;
+END_IF;
+
+IF (T_3 > 25000) THEN
+	G_2 := 0;
+END_IF;
+
+k_1 := 3;
+k_2 := 3;
+ti1 := 9000;
+ti2 := 9000;
+td1 := 1;
+td2 := 1;
+T_prob := 4;
+
+ek1 := Yz_1 - T_1;
+ek2 := Yz_2 - T_3;
+
+
+ui1 := ui1 + (T_prob * ek1)/ti1;
+
+G_1 := DINT_TO_INT(k_1 * ek1 + ui1/1000 + (td1/T_prob) * (ek1 - ekm11));
+
+ui2 := ui2 + (T_prob * ek2)/ti2;
+G_2 := DINT_TO_INT(k_2 * ek2 + ui2/1000 + (td2/T_prob) * (ek2 - ekm12));
+
+//G_1 := REAL_TO_INT(k_1 * ek1);
+
+//G_2 := REAL_TO_INT(k_2 * ek2);
+
+IF G_1 > 1000 THEN
+	G_1 := 1000;
+ELSIF G_1 < 0 THEN
+	G_1 := 0;
+END_IF;
+
+IF G_2 > 1000 THEN
+	G_2 := 1000;
+	ELSIF G_2 < 0 THEN
+	G_2 := 0;
+END_IF;
+
+ekm11 := ek1;
+ekm12 := ek2;
